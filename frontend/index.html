@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Planner AI | Strategic Intelligence</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+    <div class="glow-orb"></div>
+    <main class="page">
+        <!-- Hero Section -->
+        <header class="hero">
+            <h1>Strategic Analysis<br>Simplified.</h1>
+            <p class="subtext">Empowering founders with venture-grade insights. Analyze ideas, pitch decks, and
+                competitive landscapes in any language.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-value">2.2.0</span>
+                    <span class="stat-label">Enterprise Engine</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">Groq</span>
+                    <span class="stat-label">Ultra-Low Latency</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">∞</span>
+                    <span class="stat-label">Scalable Insights</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Auth & Workspace Section -->
+        <section class="panel">
+            <h2 class="section-title">Identity & Access</h2>
+            <div class="row">
+                <div class="field">
+                    <label class="label">Email Address</label>
+                    <input id="authEmail" class="input" type="email" placeholder="name@company.com">
+                </div>
+                <div class="field">
+                    <label class="label">Access Key</label>
+                    <input id="authPassword" class="input" type="password" placeholder="••••••••">
+                </div>
+            </div>
+            <div class="row">
+                <button id="authLogin" class="button">Sign In</button>
+                <button id="authRegister" class="button button-secondary">Create Account</button>
+                <button id="authLogout" class="button button-secondary" style="display:none">Sign Out</button>
+            </div>
+            <pre id="authResult" class="result" hidden></pre>
+        </section>
+
+        <!-- Main Workspace -->
+        <section class="panel">
+            <h2 class="section-title">Analysis Workspace</h2>
+
+            <div class="row">
+                <div class="field">
+                    <label class="label">Project / Idea Title</label>
+                    <textarea id="idea" class="input"
+                        placeholder="Describe your startup vision, target market, and core problem you're solving..."></textarea>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label class="label">Intelligence Language</label>
+                    <select id="language" class="select">
+                        <option value="">Auto-Detect Context</option>
+                        <option value="English">English (Global)</option>
+                        <option value="Tamil">Tamil (தமிழ்)</option>
+                        <option value="Hindi">Hindi (हिन्दी)</option>
+                        <option value="Telugu">Telugu (తెలుగు)</option>
+                        <option value="Spanish">Spanish</option>
+                        <option value="French">French</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label class="label">Analysis Mode</label>
+                    <select id="mode" class="select">
+                        <option value="Standard">Standard (Balanced)</option>
+                        <option value="Roast" style="color: #ff4d4d;">VC Roast (Critical)</option>
+                        <option value="Pitch" style="color: #00e676;">Pitch Coach (Aggressive)</option>
+                    </select>
+                </div>
+                <button id="analyze" class="button">Run Strategic Analysis</button>
+                <button id="exportPdf" class="button button-secondary" style="display:none">📥 Download Strategic
+                    PDF</button>
+            </div>
+
+            <div class="row" style="margin-top: 40px; border-top: 1px solid var(--border); padding-top: 40px;">
+                <div class="field">
+                    <label class="label">Pitch Deck (PDF Artifact)</label>
+                    <input id="upload" class="input" type="file" accept="application/pdf">
+                </div>
+                <button id="analyzeUpload" class="button button-secondary">Deep-Scan Artifact</button>
+            </div>
+
+            <div id="status" class="status" hidden>Processing Intelligence...</div>
+
+            <!-- Business Model Canvas Visual -->
+            <div id="bmcContainer" class="bmc-container" hidden>
+                <h3 class="bmc-title">Business Model Canvas</h3>
+                <div class="bmc-grid">
+                    <div class="bmc-cell" data-key="key_partners">
+                        <h4>Key Partners</h4>
+                        <ul id="bmc_key_partners"></ul>
+                    </div>
+                    <div class="bmc-cell" data-key="key_activities">
+                        <h4>Key Activities</h4>
+                        <ul id="bmc_key_activities"></ul>
+                    </div>
+                    <div class="bmc-cell" data-key="value_propositions">
+                        <h4>Value Propositions</h4>
+                        <ul id="bmc_value_propositions"></ul>
+                    </div>
+                    <div class="bmc-cell" data-key="customer_relationships">
+                        <h4>Customer Relationships</h4>
+                        <ul id="bmc_customer_relationships"></ul>
+                    </div>
+                    <div class="bmc-cell" data-key="customer_segments">
+                        <h4>Customer Segments</h4>
+                        <ul id="bmc_customer_segments"></ul>
+                    </div>
+                    <div class="bmc-cell" data-key="key_resources">
+                        <h4>Key Resources</h4>
+                        <ul id="bmc_key_resources"></ul>
+                    </div>
+                    <div class="bmc-cell" data-key="channels">
+                        <h4>Channels</h4>
+                        <ul id="bmc_channels"></ul>
+                    </div>
+                    <div class="bmc-cell bmc-full" data-key="cost_structure">
+                        <h4>Cost Structure</h4>
+                        <ul id="bmc_cost_structure"></ul>
+                    </div>
+                    <div class="bmc-cell bmc-full" data-key="revenue_streams">
+                        <h4>Revenue Streams</h4>
+                        <ul id="bmc_revenue_streams"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="result" class="result" hidden></div>
+        </section>
+
+        <!-- Brand Identity Generator -->
+        <section id="brandContainer" class="panel" hidden>
+            <h2 class="section-title">Brand Identity & Concept</h2>
+            <div class="row">
+                <div class="field" style="flex: 1">
+                    <label class="label">Name Suggestions</label>
+                    <div id="brandNames" class="brand-names"></div>
+                </div>
+                <div class="field" style="flex: 1">
+                    <label class="label">Color Palette</label>
+                    <div id="brandPalette" class="brand-palette"></div>
+                </div>
+            </div>
+            <div class="field" style="margin-top: 24px;">
+                <label class="label">Logo Design Concept</label>
+                <div id="brandLogo" class="brand-logo-concept"></div>
+            </div>
+        </section>
+
+        <!-- Financial Simulator -->
+        <section id="financeContainer" class="panel" hidden>
+            <h2 class="section-title">6-Month Financial Projection</h2>
+            <div class="chart-container" style="position: relative; height:300px; width:100%">
+                <canvas id="financeChart"></canvas>
+            </div>
+            <p class="chart-disclaimer">* Projections are AI-estimated based on current market trends and business model
+                assumptions.</p>
+            <button id="viewPitchDeck" class="button" style="margin-top: 24px; background: var(--accent-linear);">🚀
+                View Visual Pitch Deck</button>
+        </section>
+
+        <!-- Pitch Deck Modal -->
+        <div id="deckModal" class="modal" hidden>
+            <div class="modal-content deck-viewer">
+                <button id="closeDeck" class="close-btn">&times;</button>
+                <div id="slideContainer" class="slide-container">
+                    <!-- Slides injected here -->
+                </div>
+                <div class="deck-controls">
+                    <button id="prevSlide" class="nav-btn">← Prev</button>
+                    <span id="slideNumber">Slide 1 / 7</span>
+                    <button id="nextSlide" class="nav-btn">Next →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Competitive Intelligence -->
+        <section class="panel">
+            <h2 class="section-title">Market Intelligence</h2>
+            <p class="muted" style="margin-bottom: 24px;">Generate detailed competitor mapping and SWOT visualizations
+                based on your active workspace.</p>
+            <button id="competitive" class="button">Scan Competitive Landscape</button>
+            <div id="competitiveResult" class="result" hidden></div>
+        </section>
+
+        <!-- Advanced Tools Container -->
+        <div class="row">
+            <!-- Report Builder -->
+            <section class="panel" style="flex: 2">
+                <h2 class="section-title">Artifact Generator</h2>
+                <div class="field" style="margin-bottom: 20px;">
+                    <label class="label">Document Title</label>
+                    <input id="reportTitle" class="input" type="text" placeholder="e.g., Q1 Strategic Roadmap">
+                </div>
+                <div class="field">
+                    <label class="label">Section Data (JSON)</label>
+                    <textarea id="reportSections" class="input" rows="4"
+                        placeholder='[{"title":"Phase 1","content":"Details..."}]'></textarea>
+                </div>
+                <button id="buildReport" class="button" style="margin-top: 20px">Export PDF Report</button>
+            </section>
+
+            <!-- Usage Metrics -->
+            <section class="panel" style="flex: 1">
+                <h2 class="section-title">Performance</h2>
+                <div class="metrics">
+                    <div class="metric">
+                        <span class="stat-label">Total Syncs</span>
+                        <div id="metricTotal" class="metric-value">0</div>
+                    </div>
+                    <div class="metric">
+                        <span class="stat-label">Avg. Latency</span>
+                        <div id="metricLatency" class="metric-value">0ms</div>
+                    </div>
+                </div>
+                <div class="chart" id="metricChart"></div>
+            </section>
+        </div>
+
+        <!-- System Administration & Organizations (Collapsible/Advanced) -->
+        <details class="panel" style="background: rgba(255,255,255,0.01)">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--text-secondary)">Advanced System Controls
+            </summary>
+
+            <div style="margin-top: 32px; display: grid; gap: 40px;">
+                <!-- Organizations -->
+                <div>
+                    <h3>Organization Management</h3>
+                    <div class="row">
+                        <input id="orgName" class="input" type="text" placeholder="Org Name">
+                        <button id="createOrg" class="button button-secondary">Create Org</button>
+                    </div>
+                </div>
+
+                <!-- Webhooks -->
+                <div>
+                    <h3>Data Sync Webhooks</h3>
+                    <div class="row">
+                        <input id="webhookUrl" class="input" type="text" placeholder="Webhook Endpoint URL">
+                        <button id="createWebhook" class="button button-secondary">Register Webhook</button>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <footer style="text-align: center; color: var(--text-muted); padding-top: 40px;">
+            <p>&copy; 2026 Startup Planner AI Enterprise. All rights reserved.</p>
+        </footer>
+    </main>
+
+    <!-- Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/app.js"></script>
+    <script src="/static/PitchDeck.js"></script>
+</body>
+
+</html>
